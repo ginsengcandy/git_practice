@@ -3,7 +3,7 @@ package inheritance;
 abstract class Parent {
     protected String familyName = "Spartan";
     public int honor = 10;
-    abstract void introduceFamily() //추상 메서드는 본문을 가질 수 없음
+    abstract void introduceFamily(); //추상 메서드는 본문을 가질 수 없음
 }
 
 /*추상클래스와 인터페이스 차이점

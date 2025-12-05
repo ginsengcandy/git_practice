@@ -11,6 +11,7 @@ public class Champagne implements Grape{
         System.out.println("샴페인용 포도가 익습니다");
     }
 
+    //자식 클래스 고유 메서드
     public void sparkle(){
         System.out.println("샴페인은 톡 쏩니다");
     }
