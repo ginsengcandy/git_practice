@@ -14,13 +14,13 @@ public class main {
 //        }
         //3. 언체크 예외 호출
         ExceptionPractice exceptionpractice = new ExceptionPractice();
-        try{
-            exceptionpractice.callUncheckedException();
-        } catch(RuntimeException e){
-            System.out.println("Unchecked exception addressed");
-        }
-
-
+//        try{
+//            exceptionpractice.callUncheckedException();
+//        } catch(RuntimeException e){
+//            System.out.println("Unchecked exception addressed");
+//        }
+        //4. 체크 예외 호출
+        exceptionpractice.callCheckedException();
         System.out.println("프로그램 종료");
     }
 }

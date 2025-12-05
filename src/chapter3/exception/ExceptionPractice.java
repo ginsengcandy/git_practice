@@ -17,4 +17,14 @@ public class ExceptionPractice {
 //        }
     }
     //2. checked exception example
+    public void callCheckedException(){
+        try{
+            if(true){
+                System.out.println("Checked exception occurred");
+                throw new Exception();
+            }
+        } catch (Exception e) {
+            System.out.println("Exception addressed");
+        }
+    }
 }
