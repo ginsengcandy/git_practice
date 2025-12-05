@@ -22,6 +22,10 @@ public class main {
         WhiteWine whitewine = (WhiteWine) grape2;
         Champagne champagne = (Champagne) grape3;
 
+        redwine.bitter();
+        whitewine.sweet();
+        champagne.sparkle();
+
 //        다운캐스팅 시 주의 : 잘못된 다운캐스팅은 컴파일러가 잡을 수 없고, 런타임에 오류 발생
 //        RedWine redwine2 = (RedWine) whitegrape; //whitegrape는 line 22에서 WhiteWine으로 cast됨
 //        redwine2.bitter();
@@ -31,8 +35,10 @@ public class main {
         } else
             System.out.println("RedWine 타입이 아닙니다");
 
-        redwine.bitter();
-        whitewine.sweet();
-        champagne.sparkle();
+        //다형성 활용하기
+        Grape[] grapes = {new RedWine(), new WhiteWine(), new Champagne()};
+        for(Grape grape : grapes) {
+            grape.ripe();
+        }
     }
 }
