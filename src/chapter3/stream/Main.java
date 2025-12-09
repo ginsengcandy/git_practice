@@ -19,7 +19,7 @@ public class Main {
         //stream 선언형 스타일: 각 요소*10 처리
         //데이터 파이프라인과 동일한 로직 : 데이터 수집 및 저장 -> 데이터 처리 -> 데이터 표시
         List<Integer> ret2 = arrayList.stream() //대상을 스트림으로 변환 -> 대상.stream()
-                .map(num -> num*11) //변환된 대상의 각 요소에 어떤 처리를 할 것인지 -> .map(람다 표현식)
+                .map(num -> num*10) //변환된 대상의 각 요소에 어떤 처리를 할 것인지 -> .map(람다 표현식)
                 .collect(Collectors.toList()); //어떤 형태로 표시할 것인지 -> .collect(Collectors.toList())
         System.out.println("ret2 = " + ret2);
 
@@ -38,5 +38,13 @@ public class Main {
                 .collect(Collectors.toList()); //어떤 형태로 표시할 것인지 -> .collect(Collectors.toList())
         System.out.println("ret3 = " + ret3);
 
+        //2. 람다식을 만들어서 변수에 담아 매개변수로 전달
+        // 익명클래스 구현체를 람다 표현식으로 대체
+        Function<Integer, Integer> functionLambda = (num -> num*10);
+
+        List<Integer> ret4 = arrayList.stream() //대상을 스트림으로 변환 -> 대상.stream()
+                .map(functionLambda) //변환된 대상의 각 요소에 어떤 처리를 할 것인지 -> .map(람다 표현식)
+                .collect(Collectors.toList()); //어떤 형태로 표시할 것인지 -> .collect(Collectors.toList())
+        System.out.println("ret2 = " + ret4);
     }
 }
