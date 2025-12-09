@@ -45,6 +45,12 @@ public class Main {
         List<Integer> ret4 = arrayList.stream() //대상을 스트림으로 변환 -> 대상.stream()
                 .map(functionLambda) //변환된 대상의 각 요소에 어떤 처리를 할 것인지 -> .map(람다 표현식)
                 .collect(Collectors.toList()); //어떤 형태로 표시할 것인지 -> .collect(Collectors.toList())
-        System.out.println("ret2 = " + ret4);
+        System.out.println("ret4 = " + ret4);
+
+        //3. 람다식을 직접 매개변수로 전달
+        List<Integer> ret5 = arrayList.stream() //대상을 스트림으로 변환 -> 대상.stream()
+                .map(num -> num*10) //변환된 대상의 각 요소에 어떤 처리를 할 것인지 -> .map(람다 표현식)
+                .collect(Collectors.toList()); //어떤 형태로 표시할 것인지 -> .collect(Collectors.toList())
+        System.out.println("ret5 = " + ret5);
     }
 }
