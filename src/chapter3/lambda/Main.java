@@ -3,9 +3,9 @@ package chapter3.lambda;
 public class Main {
     static void main(String[] args) {
         //3. 익명 클래스 또는 람다식을 메서드의 매개변수로 전달하는 방법
-            //3-2. 람다식을 변수에 담아 매개변수로 전달
-        Calculator cal2 = (a,b) -> a+b;
-        int result = calculate(4,4,cal2);
+            //3-3. 람다식을 직접 매개변수로 전달
+            //람다식 자체가 구현체 역할을 대신할 수 있다!
+        int result = calculate(5,5,(a,b)->a+b);
         System.out.println(result);
     }
     //main(String[] args) 함수와 별개로 존재
