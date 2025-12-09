@@ -6,7 +6,7 @@ public class GenericBox<T>{
 
     //생성자
     public GenericBox(T item){
-        this.item = item
+        this.item = item;
     }
 
     public T getItem(){

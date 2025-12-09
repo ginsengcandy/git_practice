@@ -20,7 +20,7 @@ public class Main {
         // 1. 재사용성 보장 (타입소거 : T -> Object)
         GenericBox<String> strGBox = new GenericBox<String>("ABC");
         GenericBox<Integer> intGBox = new GenericBox<Integer>(100);
-        GenericBox<Double> doubleGBox = new GenericBox<Double>("0.1");
+        GenericBox<Double> doubleGBox = new GenericBox<Double>(0.1);
 
         // 2. 타입 안정성 보장 (타입소거 : 자동으로 downcasting 삽입)
         String strGBoxItem = strGBox.getItem();
