@@ -2,6 +2,7 @@ package chapter3.stream;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class Main {
@@ -21,5 +22,21 @@ public class Main {
                 .map(num -> num*11) //변환된 대상의 각 요소에 어떤 처리를 할 것인지 -> .map(람다 표현식)
                 .collect(Collectors.toList()); //어떤 형태로 표시할 것인지 -> .collect(Collectors.toList())
         System.out.println("ret2 = " + ret2);
+
+        //1. 익명클래스를 직접 만들어 변수에 담아 매개변수로 전달
+        Function<Integer, Integer> function = new Function<>(){ //Function이라는 인터페이스를 익명 클래스로 구현
+            @Override
+            public Integer apply(Integer integer) {
+                return integer*10;
+            }
+        };
+        List<Integer> ret3 = arrayList.stream() //대상을 스트림으로 변환 -> 대상.stream()
+                //map()의 매개변수로 넣을 수 있는 클래스는 Function 인터페이스 구현체이므로,
+                //Function 인터페이스를 익명클래스로 구현하여 추상 메서드 apply를 재정의하고,
+                //재정의된 Function 익명 클래스로부터 만들어진 function이라는 객체를 map()의 매개변수로 넣을 수 있다.
+                .map(function) //변환된 대상의 각 요소에 어떤 처리를 할 것인지 -> .map(람다 표현식)
+                .collect(Collectors.toList()); //어떤 형태로 표시할 것인지 -> .collect(Collectors.toList())
+        System.out.println("ret3 = " + ret3);
+
     }
 }
