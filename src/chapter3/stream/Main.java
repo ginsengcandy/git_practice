@@ -52,5 +52,16 @@ public class Main {
                 .map(num -> num*10) //변환된 대상의 각 요소에 어떤 처리를 할 것인지 -> .map(람다 표현식)
                 .collect(Collectors.toList()); //어떤 형태로 표시할 것인지 -> .collect(Collectors.toList())
         System.out.println("ret5 = " + ret5);
+
+        //4. 중간 연산 함께 사용하는 방법(filter(), map())
+        //요구사항 : 리스트에서 짝수를 찾아서 * 10
+        // 1) 짝수 찾기
+        // 2) * 10 하기
+        List<Integer> ret6 = arrayList.stream() // 1. 데이터 흐름 준비 (1,2,3,4,5)
+                .filter(num -> num % 2 == 0) //2. 중간 연산 등록 (짝수 찾기)
+                .map(num-> num*10) //3. 중간 연산 등록 (* 10)
+                .collect(Collectors.toList());
+        System.out.println("ret6 = " + ret6);
+
     }
 }
